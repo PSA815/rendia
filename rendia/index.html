@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Simulador comparativo de métodos de ingresos pasivos. Proyecta con dinero ficticio afiliados, dividendos, alquiler, infoproductos y más, y descubre cuál te renta más.">
+<meta name="theme-color" content="#0B0E14">
+<title>Rendia · Simulador comparativo de ingresos pasivos</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0E14'/><path d='M7 22 L13 14 L18 18 L25 8' stroke='%23C8912F' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#simulador">Saltar al simulador</a>
+
+<!-- ══════════ Iconos ══════════ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="i-link"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></g>
+    <g id="i-trending"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></g>
+    <g id="i-home"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></g>
+    <g id="i-book"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></g>
+    <g id="i-cart"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></g>
+    <g id="i-video"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></g>
+    <g id="i-shield"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></g>
+    <g id="i-users"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></g>
+    <g id="i-bolt"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></g>
+    <g id="i-check"><path d="M20 6L9 17l-5-5"/></g>
+    <g id="i-info"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></g>
+    <g id="i-reset"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></g>
+    <g id="i-download"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></g>
+    <g id="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></g>
+    <g id="i-moon"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></g>
+    <g id="i-chevron"><path d="M6 9l6 6 6-6"/></g>
+    <g id="i-dice"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h.01M16 16h.01M12 12h.01"/></g>
+  </defs>
+</svg>
+
+<!-- ══════════ Cabecera ══════════ -->
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="brand" href="#top">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l5-7 4 4 7-11"/></svg>
+      </span>
+      <span class="brand__text">Rendia</span>
+      <span class="brand__badge">Simulador</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Secciones">
+      <a href="#simulador">Simulador</a>
+      <a href="#ranking">Ranking</a>
+      <a href="#metodologia">Metodología</a>
+    </nav>
+
+    <div class="site-header__actions">
+      <button class="btn btn--ghost btn--icon" id="themeToggle" type="button" aria-label="Cambiar a modo claro">
+        <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><use href="#i-sun"/></svg>
+        <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><use href="#i-moon"/></svg>
+      </button>
+      <a class="btn btn--primary" href="#simulador">Empezar simulación</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ══════════ Hero ══════════ -->
+  <section class="hero">
+    <div class="shell">
+      <p class="hero__eyebrow"><span class="dot" aria-hidden="true"></span> Dinero ficticio · Riesgo cero · Sin registro</p>
+      <h1 class="hero__title">
+        Antes de arriesgar<br>
+        un euro real,<br>
+        <em>simúlalo.</em>
+      </h1>
+      <p class="hero__lead">
+        Rendia proyecta nueve formas distintas de generar ingresos pasivos sobre la misma línea temporal
+        —afiliados, dividendos, alquiler, infoproductos, e-commerce, contenido, renta fija, P2P y staking—
+        y te dice cuál rinde más con <strong>tus</strong> números, tu horizonte y tus horas disponibles.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg" href="#simulador">Abrir el simulador</a>
+        <a class="btn btn--outline btn--lg" href="#metodologia">Cómo se calcula</a>
+      </div>
+      <dl class="hero__stats">
+        <div><dt>Métodos modelados</dt><dd>9</dd></div>
+        <div><dt>Trayectorias Monte Carlo</dt><dd id="heroRuns">300</dd></div>
+        <div><dt>Variables ajustables</dt><dd>80+</dd></div>
+        <div><dt>Horizonte máximo</dt><dd>20 años</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ══════════ Simulador ══════════ -->
+  <section id="simulador" class="app" aria-labelledby="appTitle">
+    <div class="shell">
+
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Panel de control</p>
+          <h2 id="appTitle" class="section-title">Configura y compara</h2>
+        </div>
+        <div class="section-head__tools">
+          <button class="btn btn--ghost" id="resetAll" type="button">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-reset"/></svg>
+            Restablecer
+          </button>
+          <button class="btn btn--ghost" id="exportCsv" type="button">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-download"/></svg>
+            Exportar CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- Ajustes globales -->
+      <div class="globals" role="group" aria-label="Ajustes globales de la simulación">
+        <div class="globals__field">
+          <label for="gMonths">Horizonte</label>
+          <div class="globals__control">
+            <input type="range" id="gMonths" min="12" max="240" step="12" value="120">
+            <output for="gMonths" id="gMonthsOut">10 años</output>
+          </div>
+        </div>
+        <div class="globals__field">
+          <label for="gInflation">Inflación anual</label>
+          <div class="globals__control">
+            <input type="range" id="gInflation" min="0" max="8" step="0.1" value="2.5">
+            <output for="gInflation" id="gInflationOut">2,5 %</output>
+          </div>
+        </div>
+        <div class="globals__field">
+          <label for="gRuns">Precisión</label>
+          <div class="globals__control">
+            <input type="range" id="gRuns" min="60" max="900" step="60" value="300">
+            <output for="gRuns" id="gRunsOut">300 escenarios</output>
+          </div>
+        </div>
+        <div class="globals__field globals__field--switches">
+          <label class="switch">
+            <input type="checkbox" id="gReal" checked>
+            <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+            <span class="switch__label">Euros de hoy<span class="switch__hint">Descuenta la inflación</span></span>
+          </label>
+          <button class="btn btn--ghost btn--sm" id="gSeed" type="button" title="Genera un nuevo conjunto de escenarios aleatorios">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-dice"/></svg>
+            Nueva semilla
+          </button>
+        </div>
+      </div>
+
+      <!-- Layout principal -->
+      <div class="app__grid">
+
+        <!-- Panel izquierdo -->
+        <aside class="panel" aria-labelledby="methodsTitle">
+          <div class="panel__head">
+            <h3 id="methodsTitle">Métodos</h3>
+            <span class="panel__count"><span id="activeCount">4</span> activos</span>
+          </div>
+          <p class="panel__hint">Activa los que quieras comparar. Pulsa uno para editar sus supuestos.</p>
+          <ul class="method-list" id="methodList"></ul>
+
+          <div class="panel__head panel__head--sub">
+            <h3 id="paramsTitle">Supuestos</h3>
+          </div>
+          <div id="paramPanel" class="params" aria-labelledby="paramsTitle"></div>
+        </aside>
+
+        <!-- Panel derecho -->
+        <div class="results">
+
+          <!-- KPIs del método destacado -->
+          <div class="kpi-strip" id="kpiStrip" aria-live="polite"></div>
+
+          <!-- Gráfico principal -->
+          <article class="card card--chart">
+            <header class="card__head">
+              <div>
+                <h3 class="card__title">Patrimonio neto acumulado <span class="refining" aria-hidden="true">afinando…</span></h3>
+                <p class="card__sub">Mediana de <span class="js-runs">300</span> escenarios. La banda sombreada abarca la mitad central de los resultados del método seleccionado; el rango extremo aparece en la tarjeta de beneficio.</p>
+              </div>
+              <div class="seg" role="group" aria-label="Magnitud del gráfico">
+                <button type="button" class="seg__btn is-active" data-metric="profit">Beneficio</button>
+                <button type="button" class="seg__btn" data-metric="income">Ingreso mensual</button>
+              </div>
+            </header>
+            <div class="chart-host" id="chartMain"></div>
+            <ul class="legend" id="legendMain"></ul>
+          </article>
+
+          <div class="card-row">
+            <!-- Barras -->
+            <article class="card">
+              <header class="card__head card__head--tight">
+                <div>
+                  <h3 class="card__title">Resultado al final del horizonte</h3>
+                  <p class="card__sub">Beneficio neto sobre todo lo aportado.</p>
+                </div>
+              </header>
+              <div class="chart-host" id="chartBars"></div>
+            </article>
+
+            <!-- Radar -->
+            <article class="card">
+              <header class="card__head card__head--tight">
+                <div>
+                  <h3 class="card__title">Perfil comparado</h3>
+                  <p class="card__sub">Top 3 por beneficio. Escala 0–100.</p>
+                </div>
+              </header>
+              <div class="chart-host" id="chartRadar"></div>
+              <p class="card__foot">Los valores exactos están en la tabla de ranking, más abajo.</p>
+            </article>
+          </div>
+
+          <!-- Lectura automática -->
+          <article class="card card--insight" id="insightCard" aria-live="polite"></article>
+
+        </div>
+      </div>
+
+      <!-- Ranking -->
+      <div id="ranking" class="ranking">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Resultados</p>
+            <h2 class="section-title">Ranking detallado</h2>
+          </div>
+          <p class="section-note">Pulsa una cabecera para reordenar.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="table" id="rankTable">
+            <caption class="sr-only">Comparativa de métodos de ingresos pasivos según la configuración actual</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="th-sort" data-sort="rank" aria-sort="none"><button type="button">#</button></th>
+                <th scope="col" class="th-sort" data-sort="name" aria-sort="none"><button type="button">Método</button></th>
+                <th scope="col">Evolución</th>
+                <th scope="col" class="th-sort num" data-sort="final" aria-sort="descending"><button type="button">Beneficio neto</button></th>
+                <th scope="col" class="th-sort num" data-sort="roi" aria-sort="none"><button type="button">ROI</button></th>
+                <th scope="col" class="th-sort num" data-sort="passive" aria-sort="none"><button type="button">Ingreso/mes</button></th>
+                <th scope="col" class="th-sort num" data-sort="be" aria-sort="none"><button type="button">Recupera caja</button></th>
+                <th scope="col" class="th-sort num" data-sort="hours" aria-sort="none"><button type="button">Horas/mes</button></th>
+                <th scope="col" class="th-sort num" data-sort="perhour" aria-sort="none"><button type="button">€/hora</button></th>
+                <th scope="col" class="th-sort num" data-sort="loss" aria-sort="none"><button type="button">Prob. pérdida</button></th>
+              </tr>
+            </thead>
+            <tbody id="rankBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════ Metodología ══════════ -->
+  <section id="metodologia" class="method">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Transparencia</p>
+          <h2 class="section-title">Cómo se calcula</h2>
+        </div>
+      </div>
+      <div class="method__grid">
+        <article class="note">
+          <h3>Simulación mensual, no fórmulas cerradas</h3>
+          <p>Cada método se recorre mes a mes durante todo el horizonte. En cada paso se calculan ingresos brutos, gastos operativos, impuestos y el valor liquidable del activo. Nada se anualiza a la ligera.</p>
+        </article>
+        <article class="note">
+          <h3>Monte Carlo con shocks realistas</h3>
+          <p>La simulación se repite cientos de veces con perturbaciones lognormales y eventos raros: caídas de tráfico por actualizaciones de Google, correcciones de mercado, meses de vacancia, averías, erosión del ROAS o colapsos de precio.</p>
+        </article>
+        <article class="note">
+          <h3>Todo se mide igual</h3>
+          <p>El indicador común es el <strong>patrimonio neto acumulado</strong>: caja generada, menos todo lo aportado, más el valor de venta del activo. Así una web de afiliados y un piso se comparan sobre la misma vara.</p>
+        </article>
+        <article class="note">
+          <h3>El tiempo también cuesta</h3>
+          <p>Cada método declara sus horas mensuales. La columna €/hora revela que muchos «ingresos pasivos» son en realidad un empleo mal pagado disfrazado.</p>
+        </article>
+        <article class="note">
+          <h3>Fiscalidad aproximada</h3>
+          <p>Retención del ahorro en productos financieros, IRPF con reducción del 50 % en alquiler de vivienda habitual e impuesto sobre beneficio en negocios digitales. Son parámetros editables, no asesoramiento fiscal.</p>
+        </article>
+        <article class="note note--warn">
+          <h3>Esto no es asesoramiento financiero</h3>
+          <p>Rendia es una herramienta educativa con dinero ficticio. Los modelos son simplificaciones y los resultados pasados o simulados no garantizan rendimientos futuros. Contrasta cualquier decisión con un profesional.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <p class="site-footer__brand">Rendia</p>
+    <p>Simulador educativo de ingresos pasivos. Ninguna cifra representa dinero real.</p>
+  </div>
+</footer>
+
+<script src="assets/js/engine.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
